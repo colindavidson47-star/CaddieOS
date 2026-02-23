@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaddieOS | Revenue Operating System for Golf Courses</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; background:#f4f6f8; }
+header { background:#0b3d2e; color:white; padding:20px; text-align:center; }
+section { padding:60px 20px; max-width:1000px; margin:auto; }
+h1,h2 { margin-bottom:20px; }
+button { background:#0b3d2e; color:white; border:none; padding:10px 20px; cursor:pointer; border-radius:5px; }
+.card { background:white; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); margin:10px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+input, select { padding:8px; width:100%; margin:5px 0 10px; }
+.dashboard { background:white; padding:20px; border-radius:10px; margin-top:20px; }
+footer { background:#0b3d2e; color:white; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>CaddieOS</h1>
+<p>The Revenue Operating System for Golf Courses</p>
+<button onclick="scrollToDemo()">Try Live Demo</button>
+</header>
+
+<section>
+<h2>Increase Revenue Automatically</h2>
+<div class="grid">
+<div class="card">
+<h3>Dynamic Pricing</h3>
+<p>Prices adjust automatically based on occupancy.</p>
+</div>
+<div class="card">
+<h3>Upsell Engine</h3>
+<p>Automatically suggest cart rentals & bundles.</p>
+</div>
+<div class="card">
+<h3>Revenue Dashboard</h3>
+<p>Track bookings, revenue & performance live.</p>
+</div>
+</div>
+</section>
+
+<section id="demo">
+<h2>Live Booking Demo</h2>
+
+<div class="card">
+<label>Base Price ($)</label>
+<input type="number" id="basePrice" value="50">
+
+<label>Spots Available</label>
+<input type="number" id="spotsAvailable" value="20">
+
+<label>Spots Booked</label>
+<input type="number" id="spotsBooked" value="5">
+
+<button onclick="calculatePrice()">Calculate Dynamic Price</button>
+
+<h3 id="dynamicResult"></h3>
+</div>
+
+<div class="card">
+<h3>Book Tee Time</h3>
+<label><input type="checkbox" id="cart"> Add Cart (+$15)</label>
+<label><input type="checkbox" id="drinks"> Add Drink Bundle (+$10)</label>
+<button onclick="calculateBooking()">Calculate Total</button>
+<h3 id="totalResult"></h3>
+</div>
+
+<div class="dashboard">
+<h3>Admin Dashboard Simulation</h3>
+<p>Total Revenue Today: $<span id="revenue">0</span></p>
+<p>Total Bookings: <span id="bookings">0</span></p>
+</div>
+
+</section>
+
+<section>
+<h2>Simple Pricing</h2>
+<div class="grid">
+<div class="card">
+<h3>Starter</h3>
+<p>$299/month</p>
+<p>Booking + Dashboard</p>
+</div>
+<div class="card">
+<h3>Growth</h3>
+<p>$499/month</p>
+<p>Dynamic Pricing + Upsells</p>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 CaddieOS | Built to Increase Course Revenue</p>
+</footer>
+
+<script>
+let totalRevenue = 0;
+let totalBookings = 0;
+let latestDynamicPrice = 0;
+
+function scrollToDemo(){
+document.getElementById("demo").scrollIntoView({behavior:"smooth"});
+}
+
+function calculatePrice(){
+let base = parseFloat(document.getElementById("basePrice").value);
+let available = parseFloat(document.getElementById("spotsAvailable").value);
+let booked = parseFloat(document.getElementById("spotsBooked").value);
+
+let occupancy = booked / available;
+let price = base;
+
+if(occupancy > 0.7){ price *= 1.2; }
+else if(occupancy < 0.4){ price *= 0.85; }
+
+latestDynamicPrice = Math.round(price);
+document.getElementById("dynamicResult").innerText = 
+"Dynamic Price: $" + latestDynamicPrice;
+}
+
+function calculateBooking(){
+if(latestDynamicPrice === 0){
+alert("Calculate dynamic price first!");
+return;
+}
+
+let total = latestDynamicPrice;
+if(document.getElementById("cart").checked){ total += 15; }
+if(document.getElementById("drinks").checked){ total += 10; }
+
+totalRevenue += total;
+totalBookings += 1;
+
+document.getElementById("totalResult").innerText = 
+"Total Charge: $" + total;
+
+document.getElementById("revenue").innerText = totalRevenue;
+document.getElementById("bookings").innerText = totalBookings;
+}
+</script>
+
+</body>
+</html>
